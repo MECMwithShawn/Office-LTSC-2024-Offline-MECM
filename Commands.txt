@@ -1,0 +1,17 @@
+# Commands from the video. Change the names and paths to yours.
+
+# Download a build on the connected machine (edit Version in download-update.xml first)
+setup.exe /download download-update.xml
+
+# Test the share as SYSTEM on a client (for example with Run Scripts in MECM)
+$d = "\\SERVER\Software\Office2024\Current\Office\Data"
+Test-Path "$d\v64_16.0.17932.21216.cab"
+Test-Path "$d\16.0.17932.21216\i640.cab"
+Test-Path "$d\16.0.17932.21216\stream.x64*.dat"
+
+# See which clients have Office files open on the server
+Get-SmbOpenFile | select ClientUserName, ShareRelativePath | fl
+
+# Client logs
+Get-ChildItem C:\Windows\Logs\Office2024Update
+(sls "exitcode: \d+" C:\Windows\CCM\Logs\AppEnforce.log).Matches.Value | select -Last 1

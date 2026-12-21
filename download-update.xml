@@ -1,0 +1,15 @@
+<Configuration>
+  <!-- Change the build in both places. Match the product, language and architecture to what is installed.
+       Other Office versions: change Channel and Product ID together.
+         Office LTSC 2024     Channel="PerpetualVL2024"    Product ID="ProPlus2024Volume"
+         Office LTSC 2021     Channel="PerpetualVL2021"    Product ID="ProPlus2021Volume"
+         Microsoft 365 Apps   Channel="MonthlyEnterprise"  Product ID="O365ProPlusRetail"
+                              (or SemiAnnual, Current: use the channel your clients are on) -->
+  <Add SourcePath="C:\Office 2024\ODT\Updates\v16.0.17932.21216"
+       OfficeClientEdition="64" Channel="PerpetualVL2024"
+       Version="16.0.17932.21216">
+    <Product ID="ProPlus2024Volume">
+      <Language ID="en-us" />
+    </Product>
+  </Add>
+</Configuration>
